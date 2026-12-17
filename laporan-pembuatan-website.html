@@ -1,0 +1,372 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Laporan Pembuatan Website PhishShield AI</title>
+<style>
+  @page { size: A4; margin: 20mm 18mm 20mm 18mm; }
+  * { box-sizing: border-box; }
+  body { font-family: "Times New Roman", Georgia, serif; color: #111; line-height: 1.7; font-size: 12pt; margin: 0; }
+  .cover { min-height: 250mm; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; page-break-after: always; padding: 20mm 10mm; }
+  .cover .badge { font-size: 11pt; letter-spacing: 2px; text-transform: uppercase; color: #1d4ed8; margin-bottom: 18px; font-weight: bold; }
+  .cover h1 { font-size: 26pt; margin: 0 0 10px; color: #0f172a; line-height: 1.25; }
+  .cover h2 { font-size: 15pt; margin: 0 0 30px; color: #334155; font-weight: normal; }
+  .cover .meta { margin-top: 40px; font-size: 11.5pt; line-height: 2; color: #1e293b; }
+  .cover .meta table { margin: 0 auto; text-align: left; }
+  .cover .meta td { padding: 4px 10px; vertical-align: top; }
+  .cover .line { width: 120px; height: 4px; background: #2563eb; margin: 20px auto 0; border-radius: 2px; }
+  h1, h2, h3, h4 { font-family: Arial, Helvetica, sans-serif; color: #0f172a; }
+  .section { page-break-inside: avoid; margin-bottom: 18px; }
+  .section h2 { font-size: 14pt; border-bottom: 2px solid #2563eb; padding-bottom: 6px; margin-top: 28px; margin-bottom: 12px; }
+  .section h3 { font-size: 12pt; margin-top: 16px; margin-bottom: 8px; color: #1e3a5f; }
+  p { margin: 0 0 10px; text-align: justify; }
+  ul, ol { margin: 6px 0 12px 22px; }
+  li { margin-bottom: 5px; }
+  table.data { width: 100%; border-collapse: collapse; margin: 10px 0 16px; font-size: 10.5pt; }
+  table.data th, table.data td { border: 1px solid #94a3b8; padding: 8px 10px; vertical-align: top; }
+  table.data th { background: #eff6ff; font-family: Arial, sans-serif; text-align: left; }
+  code, pre { font-family: Consolas, "Courier New", monospace; font-size: 10pt; }
+  pre { background: #f8fafc; border: 1px solid #e2e8f0; padding: 10px 12px; border-radius: 4px; white-space: pre-wrap; word-break: break-word; margin: 8px 0 14px; }
+  .note { background: #fffbeb; border-left: 4px solid #f59e0b; padding: 10px 12px; margin: 10px 0 14px; font-size: 10.5pt; }
+  .footer { margin-top: 30px; font-size: 10pt; color: #475569; text-align: center; border-top: 1px solid #cbd5e1; padding-top: 10px; }
+  .page-break { page-break-before: always; }
+  .toc ol { margin-left: 20px; }
+  .toc li { margin-bottom: 6px; }
+  .small { font-size: 10.5pt; color: #334155; }
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="cover">
+  <div class="badge">Laporan Proyek</div>
+  <h1>LAPORAN PEMBUATAN WEBSITE<br>PHISHSHIELD AI</h1>
+  <h2>Sistem Deteksi Email Phishing Berbasis Artificial Intelligence</h2>
+  <div class="line"></div>
+  <div class="meta">
+    <table>
+      <tr><td><strong>Nama Proyek</strong></td><td>:</td><td>PhishShield AI</td></tr>
+      <tr><td><strong>Jenis Aplikasi</strong></td><td>:</td><td>Web Application (Deteksi Phishing Email)</td></tr>
+      <tr><td><strong>Teknologi</strong></td><td>:</td><td>HTML, CSS, JavaScript, Node.js, API AI</td></tr>
+      <tr><td><strong>Tanggal</strong></td><td>:</td><td>17 Desember 2026</td></tr>
+    </table>
+  </div>
+  <div class="footer" style="position:absolute; bottom:20mm; left:18mm; right:18mm; border:none;">
+    PhishShield AI &mdash; Laporan Pembuatan Website
+  </div>
+</div>
+
+<!-- DAFTAR ISI -->
+<div class="section">
+  <h2>Daftar Isi</h2>
+  <div class="toc">
+    <ol>
+      <li>BAB I &ndash; Pendahuluan</li>
+      <li>BAB II &ndash; Landasan Teori dan Teknologi</li>
+      <li>BAB III &ndash; Perancangan dan Implementasi</li>
+      <li>BAB IV &ndash; Integrasi API</li>
+      <li>BAB V &ndash; Cara Menjalankan Aplikasi</li>
+      <li>BAB VI &ndash; Hasil dan Pengujian</li>
+      <li>BAB VII &ndash; Penutup</li>
+      <li>Lampiran</li>
+    </ol>
+  </div>
+</div>
+
+<!-- BAB I -->
+<div class="section">
+  <h2>BAB I &ndash; Pendahuluan</h2>
+  <h3>1.1 Latar Belakang</h3>
+  <p>Phishing merupakan salah satu bentuk kejahatan siber yang paling umum terjadi. Pelaku mengirimkan email palsu yang menyerupai komunikasi resmi dari institusi terpercaya untuk menipu korban agar memberikan informasi sensitif seperti kata sandi, kode OTP, data perbankan, atau mengklik tautan berbahaya. Seiring meningkatnya penggunaan email dalam aktivitas sehari-hari, kemampuan untuk mengenali email phishing menjadi sangat penting.</p>
+  <p>Untuk membantu pengguna mengenali indikasi phishing dengan cepat, dibuatlah website <strong>PhishShield AI</strong>. Aplikasi ini memanfaatkan kecerdasan buatan (AI) untuk menganalisis isi email, mendeteksi kata mencurigakan, mengidentifikasi tautan berbahaya, serta memberikan rekomendasi tindakan. Selain itu, aplikasi juga menyediakan fitur pengecekan reputasi alamat email pengirim melalui API.</p>
+
+  <h3>1.2 Tujuan</h3>
+  <ol>
+    <li>Membangun website yang dapat menganalisis isi email untuk mendeteksi indikasi phishing.</li>
+    <li>Mengintegrasikan model AI (Groq, Gemini, Cohere) untuk menghasilkan analisis otomatis.</li>
+    <li>Menyediakan fitur verifikasi/reputasi alamat email pengirim.</li>
+    <li>Menyajikan hasil analisis yang mudah dipahami (status, kata mencurigakan, tautan, penjelasan, rekomendasi).</li>
+    <li>Menyimpan riwayat analisis secara lokal agar pengguna dapat meninjau kembali.</li>
+  </ol>
+
+  <h3>1.3 Manfaat</h3>
+  <ul>
+    <li>Meningkatkan kesadaran pengguna terhadap email phishing.</li>
+    <li>Membantu pengguna mengambil keputusan sebelum mengklik tautan atau membalas email mencurigakan.</li>
+    <li>Menjadi media pembelajaran penerapan AI dan integrasi API pada aplikasi web.</li>
+  </ul>
+</div>
+
+<!-- BAB II -->
+<div class="section">
+  <h2>BAB II &ndash; Landasan Teori dan Teknologi</h2>
+  <h3>2.1 Pengertian Phishing</h3>
+  <p>Phishing adalah teknik penipuan dengan menyamar sebagai pihak tepercaya melalui media elektronik (umumnya email) untuk memperoleh data sensitif korban. Ciri umum email phishing antara lain: bahasa mendesak/ancaman, permintaan data pribadi, tautan tidak resmi, pengirim tidak jelas, dan penawaran yang terlalu mencurigakan.</p>
+
+  <h3>2.2 Teknologi yang Digunakan</h3>
+  <table class="data">
+    <thead>
+      <tr><th>No</th><th>Teknologi</th><th>Kegunaan</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>1</td><td>HTML5</td><td>Struktur halaman web (form input, hasil analisis, riwayat, cek email).</td></tr>
+      <tr><td>2</td><td>CSS3</td><td>Tampilan antarmuka (layout, warna status, responsif, komponen kartu/badge).</td></tr>
+      <tr><td>3</td><td>JavaScript (Vanilla)</td><td>Logika aplikasi, pemanggilan API AI, rendering hasil, localStorage, validasi input.</td></tr>
+      <tr><td>4</td><td>Node.js (HTTP Server)</td><td>Server lokal untuk melayani file statis dan endpoint API (proxy cek email &amp; config).</td></tr>
+      <tr><td>5</td><td>Groq API (LLM)</td><td>Analisis teks email (model: llama-3.3-70b-versatile).</td></tr>
+      <tr><td>6</td><td>Google Gemini API</td><td>Alternatif analisis teks email (model: gemini-1.5-flash).</td></tr>
+      <tr><td>7</td><td>Cohere API</td><td>Alternatif analisis teks email (model: command-r-08-2024).</td></tr>
+      <tr><td>8</td><td>AbstractAPI Email Reputation</td><td>Pengecekan reputasi/validitas alamat email pengirim (deliverability, risiko, breach).</td></tr>
+      <tr><td>9</td><td>LocalStorage Browser</td><td>Penyimpanan riwayat hasil analisis di sisi klien.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- BAB III -->
+<div class="section page-break">
+  <h2>BAB III &ndash; Perancangan dan Implementasi</h2>
+  <h3>3.1 Struktur Proyek</h3>
+  <p>Struktur file proyek PhishShield AI adalah sebagai berikut:</p>
+  <pre>pkl3/
+├── index.html      # Halaman utama (UI)
+├── style.css       # Styling/tampilan
+├── script.js       # Logika frontend &amp; pemanggilan API
+├── server.js       # Server Node.js (static + API proxy)
+├── .env            # Konfigurasi API key (tidak dipublikasikan)
+├── .env.example    # Contoh format env
+├── package.json    # Metadata proyek
+└── laporan-pembuatan-website.pdf  # Laporan proyek</pre>
+
+  <h3>3.2 Perancangan Antarmuka (UI)</h3>
+  <p>Antarmuka dirancang sederhana, modern, dan responsif dengan komponen utama:</p>
+  <ul>
+    <li><strong>Navbar:</strong> identitas aplikasi PhishShield AI dan tombol logout.</li>
+    <li><strong>Hero/Header:</strong> judul dan deskripsi fungsi aplikasi.</li>
+    <li><strong>Form Analisis Email:</strong> textarea input isi email, tombol "Analisis dengan AI", tombol bersihkan, dan tombol contoh email phishing.</li>
+    <li><strong>Panel Hasil Analisis:</strong> badge status (Aman/Mencurigakan/Berisiko), daftar kata mencurigakan, daftar tautan berbahaya, penjelasan, dan rekomendasi tindakan.</li>
+    <li><strong>Panel Cek Alamat Email:</strong> input email pengirim, skor kualitas, status deliverability, risiko, detail domain/pengirim, dan data kebocoran (breach).</li>
+    <li><strong>Riwayat Analisis:</strong> daftar hasil analisis sebelumnya (disimpan di localStorage).</li>
+  </ul>
+
+  <h3>3.3 Alur Kerja Aplikasi</h3>
+  <ol>
+    <li>Pengguna menempelkan isi email pada kolom input.</li>
+    <li>Pengguna menekan tombol <em>Analisis dengan AI</em> (atau Ctrl+Enter).</li>
+    <li>Aplikasi mengirim prompt analisis ke provider AI (Groq/Gemini/Cohere) dengan format output JSON.</li>
+    <li>Respons AI diparsing dan dinormalisasi menjadi status, kata mencurigakan, tautan, penjelasan, dan rekomendasi.</li>
+    <li>Hasil ditampilkan ke layar dan disimpan ke riwayat lokal.</li>
+    <li>(Opsional) Pengguna memasukkan alamat email pengirim untuk dicek reputasinya melalui endpoint <code>/api/check-email</code>.</li>
+  </ol>
+
+  <h3>3.4 Fitur Utama</h3>
+  <table class="data">
+    <thead><tr><th>Fitur</th><th>Deskripsi</th></tr></thead>
+    <tbody>
+      <tr><td>Analisis teks email AI</td><td>Mendeteksi indikasi phishing dari isi email dan menghasilkan status risiko.</td></tr>
+      <tr><td>Deteksi kata mencurigakan</td><td>Menampilkan daftar kata/frasa yang memicu indikasi phishing.</td></tr>
+      <tr><td>Deteksi tautan berbahaya</td><td>Menampilkan URL mencurigakan beserta alasan.</td></tr>
+      <tr><td>Rekomendasi tindakan</td><td>Memberi saran langkah aman bagi pengguna.</td></tr>
+      <tr><td>Cek reputasi email</td><td>Memeriksa deliverability, kualitas, risiko, domain, dan breach email pengirim.</td></tr>
+      <tr><td>Fallback AI provider</td><td>Jika provider utama gagal, sistem mencoba provider berikutnya.</td></tr>
+      <tr><td>Riwayat analisis</td><td>Menyimpan 10 riwayat terakhir di localStorage.</td></tr>
+      <tr><td>Contoh email phishing</td><td>Tombol untuk memuat contoh email untuk pengujian cepat.</td></tr>
+      <tr><td>Responsif</td><td>Tampilan menyesuaikan desktop dan perangkat mobile.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- BAB IV -->
+<div class="section">
+  <h2>BAB IV &ndash; Integrasi API</h2>
+  <h3>4.1 Konfigurasi Environment (.env)</h3>
+  <p>API key disimpan dalam file <code>.env</code> agar tidak hardcode di kode sumber. Server membaca file <code>.env</code> saat dijalankan.</p>
+  <pre># AI Providers (analisis teks email phishing)
+GROQ_API_KEY=********
+GEMINI_API_KEY=********
+COHERE_API_KEY=********
+
+# Email reputation / validation (AbstractAPI)
+ABSTRACTAPI_KEY=********
+
+# Server
+PORT=3000</pre>
+  <div class="note"><strong>Catatan keamanan:</strong> Kunci API asli disimpan di file <code>.env</code> dan tidak ditampilkan pada laporan ini. File <code>.env</code> sebaiknya tidak diunggah ke repository publik (tambahkan ke <code>.gitignore</code>).</div>
+
+  <h3>4.2 API Analisis Email (AI)</h3>
+  <p>Analisis isi email dilakukan dengan mengirim prompt terstruktur yang meminta model AI mengembalikan JSON dengan skema:</p>
+  <pre>{
+  "status": "Aman | Mencurigakan | Berisiko",
+  "suspicious_words": ["..."],
+  "suspicious_links": [{"url": "...", "reason": "..."}],
+  "explanation": "...",
+  "recommendations": ["..."]
+}</pre>
+  <p>Provider yang diintegrasikan (dengan mekanisme fallback berurutan):</p>
+  <table class="data">
+    <thead><tr><th>Provider</th><th>Model</th><th>Endpoint</th><th>Peran</th></tr></thead>
+    <tbody>
+      <tr><td>Groq</td><td>llama-3.3-70b-versatile</td><td>https://api.groq.com/openai/v1/chat/completions</td><td>Provider utama</td></tr>
+      <tr><td>Gemini</td><td>gemini-1.5-flash</td><td>Google Generative Language API</td><td>Fallback 1</td></tr>
+      <tr><td>Cohere</td><td>command-r-08-2024</td><td>https://api.cohere.com/v2/chat</td><td>Fallback 2</td></tr>
+    </tbody>
+  </table>
+  <p>Jika provider pertama gagal (error jaringan/key/model), sistem otomatis mencoba provider berikutnya hingga berhasil.</p>
+
+  <h3>4.3 API Cek Reputasi Email (AbstractAPI)</h3>
+  <p>Fitur cek alamat email menggunakan endpoint server lokal yang mem-proxy request ke AbstractAPI (agar key tidak terekspos langsung di sisi klien).</p>
+  <table class="data">
+    <thead><tr><th>Endpoint Lokal</th><th>Method</th><th>Parameter</th><th>Fungsi</th></tr></thead>
+    <tbody>
+      <tr><td><code>/api/check-email</code></td><td>GET</td><td><code>email</code></td><td>Proxy ke AbstractAPI Email Reputation, mengembalikan data deliverability, quality, risk, domain, breaches.</td></tr>
+      <tr><td><code>/api/config</code></td><td>GET</td><td>-</td><td>Menyediakan konfigurasi yang dibutuhkan frontend dari .env.</td></tr>
+      <tr><td><code>/api/health</code></td><td>GET</td><td>-</td><td>Cek status server.</td></tr>
+    </tbody>
+  </table>
+  <p>Contoh pemanggilan:</p>
+  <pre>GET http://localhost:3000/api/check-email?email=benjamin.richard@abstractapi.com</pre>
+
+  <h3>4.4 Contoh Respons Cek Email (Ringkas)</h3>
+  <pre>{
+  "email_address": "benjamin.richard@abstractapi.com",
+  "email_deliverability": { "status": "deliverable", "is_smtp_valid": true, "is_mx_valid": true },
+  "email_quality": { "score": 0.8, "is_disposable": false, "is_catchall": true },
+  "email_domain": { "domain": "abstractapi.com", "domain_age": 2409, "is_live_site": true },
+  "email_risk": { "address_risk_status": "low", "domain_risk_status": "medium" },
+  "email_breaches": { "total_breaches": 0, "breached_domains": [] }
+}</pre>
+</div>
+
+<!-- BAB V -->
+<div class="section page-break">
+  <h2>BAB V &ndash; Cara Menjalankan Aplikasi</h2>
+  <h3>5.1 Prasyarat</h3>
+  <ul>
+    <li>Node.js terpasang (disarankan v18+; proyek diuji pada Node v24).</li>
+    <li>Koneksi internet (untuk memanggil API AI dan API reputasi email).</li>
+    <li>Browser modern (Chrome/Edge/Firefox).</li>
+  </ul>
+
+  <h3>5.2 Langkah Menjalankan</h3>
+  <ol>
+    <li>Buka folder proyek <code>pkl3</code>.</li>
+    <li>Pastikan file <code>.env</code> sudah berisi API key yang valid.</li>
+    <li>Jalankan server dengan perintah:</li>
+  </ol>
+  <pre>cd "C:\Users\USER\Documents\gading\pkl2\pkl3"
+node server.js</pre>
+  <ol start="4">
+    <li>Buka browser dan akses:</li>
+  </ol>
+  <pre>http://localhost:3000</pre>
+  <ol start="5">
+    <li>Tempelkan isi email lalu klik <strong>Analisis dengan AI</strong>, atau masukkan alamat email pada bagian <strong>Cek Alamat Email</strong>.</li>
+  </ol>
+
+  <h3>5.3 Endpoint yang Tersedia</h3>
+  <table class="data">
+    <thead><tr><th>URL</th><th>Keterangan</th></tr></thead>
+    <tbody>
+      <tr><td><code>http://localhost:3000/</code></td><td>Halaman utama aplikasi.</td></tr>
+      <tr><td><code>http://localhost:3000/api/health</code></td><td>Pengecekan status server.</td></tr>
+      <tr><td><code>http://localhost:3000/api/check-email?email=...</code></td><td>API cek reputasi email.</td></tr>
+      <tr><td><code>http://localhost:3000/api/config</code></td><td>Konfigurasi untuk frontend.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- BAB VI -->
+<div class="section">
+  <h2>BAB VI &ndash; Hasil dan Pengujian</h2>
+  <h3>6.1 Hasil Implementasi</h3>
+  <p>Aplikasi berhasil dibangun dengan fitur-fitur berikut:</p>
+  <ul>
+    <li>Halaman web PhishShield AI dapat dijalankan melalui server Node.js lokal.</li>
+    <li>Input isi email dapat dianalisis oleh AI dan menghasilkan status risiko, kata mencurigakan, tautan berbahaya, penjelasan, dan rekomendasi.</li>
+    <li>Integrasi multi-provider AI (Groq, Gemini, Cohere) dengan mekanisme fallback.</li>
+    <li>Fitur cek reputasi alamat email terintegrasi dengan AbstractAPI melalui endpoint server.</li>
+    <li>Riwayat analisis tersimpan di browser (localStorage).</li>
+    <li>Tampilan responsif untuk desktop dan mobile.</li>
+  </ul>
+
+  <h3>6.2 Skenario Pengujian</h3>
+  <table class="data">
+    <thead><tr><th>No</th><th>Skenario</th><th>Hasil yang Diharapkan</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Input email phishing (contoh) lalu klik Analisis</td><td>Status tampil (Mencurigakan/Berisiko), kata &amp; link terdeteksi, ada rekomendasi</td><td>Berhasil</td></tr>
+      <tr><td>2</td><td>Input kosong</td><td>Muncul peringatan untuk mengisi teks</td><td>Berhasil</td></tr>
+      <tr><td>3</td><td>Cek email valid (benjamin.richard@abstractapi.com)</td><td>Data reputasi/deliverability tampil</td><td>Berhasil</td></tr>
+      <tr><td>4</td><td>Format email tidak valid</td><td>Muncul pesan format email tidak valid</td><td>Berhasil</td></tr>
+      <tr><td>5</td><td>Server health check <code>/api/health</code></td><td>Respons JSON ok=true</td><td>Berhasil</td></tr>
+      <tr><td>6</td><td>Hapus riwayat</td><td>Riwayat lokal terhapus</td><td>Berhasil</td></tr>
+    </tbody>
+  </table>
+
+  <h3>6.3 Keterbatasan</h3>
+  <ul>
+    <li>Hasil analisis AI bersifat bantu (probabilistik) dan tetap memerlukan verifikasi manusia.</li>
+    <li>Fitur cek email bergantung pada ketersediaan dan kuota API pihak ketiga.</li>
+    <li>API key pada mode frontend langsung (tanpa server) berisiko terekspos; disarankan memakai server proxy.</li>
+    <li>Belum ada autentikasi pengguna/database server-side untuk riwayat.</li>
+  </ul>
+</div>
+
+<!-- BAB VII -->
+<div class="section">
+  <h2>BAB VII &ndash; Penutup</h2>
+  <h3>7.1 Kesimpulan</h3>
+  <p>Website <strong>PhishShield AI</strong> berhasil dibuat sebagai aplikasi pendeteksi indikasi phishing pada email. Aplikasi ini menggabungkan antarmuka web yang sederhana dengan integrasi AI untuk menganalisis isi email serta integrasi API reputasi email untuk memverifikasi pengirim. Dengan fitur status risiko, deteksi kata/tautan mencurigakan, dan rekomendasi tindakan, pengguna dapat lebih waspada terhadap potensi penipuan email.</p>
+
+  <h3>7.2 Saran Pengembangan</h3>
+  <ul>
+    <li>Menambahkan autentikasi pengguna dan penyimpanan riwayat di database.</li>
+    <li>Menambahkan ekstraksi header email (SPF/DKIM/DMARC) secara langsung.</li>
+    <li>Menambahkan dashboard statistik analisis.</li>
+    <li>Memindahkan seluruh pemanggilan AI ke backend agar API key lebih aman.</li>
+    <li>Menambahkan dukungan unggah file <code>.eml</code> untuk analisis otomatis.</li>
+  </ul>
+</div>
+
+<!-- LAMPIRAN -->
+<div class="section page-break">
+  <h2>Lampiran</h2>
+  <h3>Lampiran A &ndash; Daftar File Utama</h3>
+  <table class="data">
+    <thead><tr><th>File</th><th>Fungsi</th></tr></thead>
+    <tbody>
+      <tr><td><code>index.html</code></td><td>Struktur UI halaman utama.</td></tr>
+      <tr><td><code>style.css</code></td><td>Desain visual dan responsivitas.</td></tr>
+      <tr><td><code>script.js</code></td><td>Logika analisis AI, cek email, render hasil, riwayat.</td></tr>
+      <tr><td><code>server.js</code></td><td>Server Node.js, load .env, static serving, endpoint API.</td></tr>
+      <tr><td><code>.env</code></td><td>Penyimpanan konfigurasi API key.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Lampiran B &ndash; Cuplikan Skema Output Analisis AI</h3>
+  <pre>{
+  "status": "Berisiko",
+  "suspicious_words": ["segera", "verifikasi", "dibekukan"],
+  "suspicious_links": [
+    { "url": "http://contoh-mencurigakan.com", "reason": "Domain tidak resmi" }
+  ],
+  "explanation": "Email mengandung pola urgensi dan tautan mencurigakan.",
+  "recommendations": [
+    "Jangan klik tautan.",
+    "Verifikasi langsung ke situs resmi.",
+    "Laporkan sebagai phishing."
+  ]
+}</pre>
+
+  <h3>Lampiran C &ndash; Catatan Keamanan</h3>
+  <ul>
+    <li>Jangan membagikan file <code>.env</code> atau API key ke publik.</li>
+    <li>Gunakan batasan kuota/billing pada setiap provider API.</li>
+    <li>Jika API key pernah terekspos publik, segera lakukan rotasi (ganti key baru).</li>
+  </ul>
+
+  <div class="footer">
+    Laporan ini dibuat untuk dokumentasi proyek PhishShield AI &bull; 17 Desember 2026
+  </div>
+</div>
+
+</body>
+</html>
